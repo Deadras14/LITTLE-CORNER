@@ -1,0 +1,15 @@
+{
+  "starting_cash_php": 500,
+  "starting_bank_php": 1000,
+  "career_ranks": [
+    {"name": "Entry-Level", "min_shifts": 0, "salary_multiplier": 1.0},
+    {"name": "Experienced", "min_shifts": 3, "salary_multiplier": 1.25},
+    {"name": "Supervisor", "min_shifts": 7, "salary_multiplier": 1.5}
+  ],
+  "recurring_bills": [
+    {"id": "rent", "name": "House Rent", "amount": 120, "interval_days": 3},
+    {"id": "electricity", "name": "Electricity (MERALCO)", "amount": 45, "interval_days": 3},
+    {"id": "water", "name": "Water Utility", "amount": 25, "interval_days": 3},
+    {"id": "internet", "name": "Barangay Fiber", "amount": 30, "interval_days": 3}
+  ]
+}

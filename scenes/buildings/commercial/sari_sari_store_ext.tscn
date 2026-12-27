@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_identity.gd" id="1_id"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_commercial/Models/GLB format/building-a.glb" id="2_store"]
+[ext_resource type="PackedScene" path="res://assets/food/kenney_food/Models/GLB format/bottle-ketchup.glb" id="3_b1"]
+[ext_resource type="PackedScene" path="res://assets/food/kenney_food/Models/GLB format/bread.glb" id="4_b2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_store"]
+size = Vector3(7.5, 6.0, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_awning"]
+size = Vector3(5.2, 0.25, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awning"]
+albedo_color = Color(0.91, 0.44, 0.32, 1)
+roughness = 0.75
+
+[node name="SariSariStoreExt" type="StaticBody3D"]
+script = ExtResource("1_id")
+building_id = "aling_nena_sari_sari"
+display_name = "Aling Nena's Sari-Sari Store"
+category = "Commercial"
+has_interior = true
+
+[node name="StoreMesh" parent="." instance=ExtResource("2_store")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+shape = SubResource("BoxShape3D_store")
+
+[node name="Awning" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.7, 3.4)
+mesh = SubResource("BoxMesh_awning")
+surface_material_override/0 = SubResource("StandardMaterial3D_awning")
+
+[node name="Signboard" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 3.55)
+text = "ALING NENA'S SARI-SARI"
+font_size = 44
+outline_size = 10
+
+[node name="DisplayBottle" parent="." instance=ExtResource("3_b1")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.6, 1.0, 3.35)
+
+[node name="DisplayBread" parent="." instance=ExtResource("4_b2")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.6, 1.0, 3.35)

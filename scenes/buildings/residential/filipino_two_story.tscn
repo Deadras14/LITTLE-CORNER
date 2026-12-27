@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_identity.gd" id="1_id"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/building-type-d.glb" id="2_house"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/fence-low.glb" id="3_fence"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/Bush_Common.gltf" id="4_bush"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_house"]
+size = Vector3(8.2, 6.8, 6.4)
+
+[node name="FilipinoTwoStory" type="StaticBody3D"]
+script = ExtResource("1_id")
+building_id = "filipino_two_story"
+display_name = "Two-Story Residence"
+category = "Residential"
+has_interior = false
+
+[node name="HouseMesh" parent="." instance=ExtResource("2_house")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="GateFenceLeft" parent="." instance=ExtResource("3_fence")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, -2.8, 0, 3.8)
+
+[node name="GateFenceRight" parent="." instance=ExtResource("3_fence")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 2.8, 0, 3.8)
+
+[node name="PlanterBush" parent="." instance=ExtResource("4_bush")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -3.2, 0, 2.9)

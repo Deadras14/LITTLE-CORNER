@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/building_identity.gd" id="1_id"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_commercial/Models/GLB format/building-c.glb" id="2_rest"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/table.glb" id="3_table"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/chair.glb" id="4_chair"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rest"]
+size = Vector3(8.0, 6.0, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_awning"]
+size = Vector3(5.6, 0.25, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teal"]
+albedo_color = Color(0.18, 0.62, 0.56, 1)
+roughness = 0.75
+
+[node name="CarinderiaExt" type="StaticBody3D"]
+script = ExtResource("1_id")
+building_id = "kuya_ben_carinderia"
+display_name = "Kuya Ben's Carinderia"
+category = "Commercial"
+has_interior = true
+
+[node name="RestaurantMesh" parent="." instance=ExtResource("2_rest")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+shape = SubResource("BoxShape3D_rest")
+
+[node name="Awning" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.7, 3.4)
+mesh = SubResource("BoxMesh_awning")
+surface_material_override/0 = SubResource("StandardMaterial3D_teal")
+
+[node name="Signboard" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 3.55)
+text = "KUYA BEN'S CARINDERIA"
+font_size = 44
+outline_size = 10
+
+[node name="OutdoorTable" parent="." instance=ExtResource("3_table")]
+transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 2.5, 0, 4.2)
+
+[node name="OutdoorChair" parent="." instance=ExtResource("4_chair")]
+transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 2.5, 0, 5.0)

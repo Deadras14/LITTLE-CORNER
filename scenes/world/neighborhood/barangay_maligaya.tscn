@@ -1,0 +1,363 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_world_controller.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/day_cycle_foundation.gd" id="2_day"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/road-straight.glb" id="6_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/road-crossroad.glb" id="7_cross"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/road-end-round.glb" id="8_end"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/light-curved.glb" id="9_light"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/residential/filipino_house_a.tscn" id="10_house_a"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/residential/filipino_two_story.tscn" id="11_house_2s"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/commercial/sari_sari_store_ext.tscn" id="12_sari"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/commercial/carinderia_ext.tscn" id="13_car"]
+[ext_resource type="PackedScene" path="res://scenes/world/parks/community_park.tscn" id="14_park"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/CommonTree_1.gltf" id="15_t1"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/CommonTree_2.gltf" id="16_t2"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/kenney_cars/Models/GLB format/taxi.glb" id="17_taxi"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc_base.tscn" id="18_npc"]
+[ext_resource type="Script" path="res://scripts/interactions/door_portal.gd" id="19_portal"]
+[ext_resource type="Script" path="res://scripts/interactions/interactable_component.gd" id="20_comp"]
+[ext_resource type="Script" path="res://scripts/interactions/bench_interactable.gd" id="21_notice"]
+[ext_resource type="Script" path="res://scripts/buildings/shop_counter_interactable.gd" id="22_shop"]
+[ext_resource type="Script" path="res://scripts/npc/npc_population_manager.gd" id="23_pop"]
+[ext_resource type="Script" path="res://scripts/world/community_event_manager.gd" id="24_evt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.42, 0.72, 0.95, 1)
+sky_horizon_color = Color(0.90, 0.92, 0.85, 1)
+ground_bottom_color = Color(0.32, 0.28, 0.22, 1)
+ground_horizon_color = Color(0.76, 0.73, 0.65, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1"]
+vertices = PackedVector3Array(-28, 0.05, -20, 28, 0.05, -20, 28, 0.05, 22, -28, 0.05, 22)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+agent_radius = 0.4
+agent_height = 1.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(84, 1, 84)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(84, 84)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.44, 0.59, 0.34, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_sidewalk_ew"]
+size = Vector3(52, 0.14, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
+albedo_color = Color(0.78, 0.75, 0.69, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sidewalk_ew"]
+size = Vector3(52, 0.14, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_taxi"]
+size = Vector3(2.0, 1.8, 3.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+size = Vector3(1.4, 1.5, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.54, 0.36, 0.22, 1)
+roughness = 0.78
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sign"]
+size = Vector3(1.4, 1.5, 0.3)
+
+[node name="BarangayMaligaya" type="Node3D"]
+script = ExtResource("1_world")
+default_spawn_position = Vector3(0, 0, 5.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 16, 0)
+light_color = Color(1, 0.956863, 0.839216, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="DayCycleFoundation" type="Node" parent="."]
+script = ExtResource("2_day")
+sun_path = NodePath("../DirectionalLight3D")
+env_path = NodePath("../WorldEnvironment")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_1")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_grass")
+
+[node name="Roads" type="Node3D" parent="."]
+
+[node name="RoadCross" parent="Roads" instance=ExtResource("7_cross")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.01, 0)
+
+[node name="RoadW1" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -6, 0.01, 0)
+
+[node name="RoadW2" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -12, 0.01, 0)
+
+[node name="RoadW3" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -18, 0.01, 0)
+
+[node name="RoadWEnd" parent="Roads" instance=ExtResource("8_end")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -24, 0.01, 0)
+
+[node name="RoadE1" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 6, 0.01, 0)
+
+[node name="RoadE2" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 12, 0.01, 0)
+
+[node name="RoadE3" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 18, 0.01, 0)
+
+[node name="RoadEEnd" parent="Roads" instance=ExtResource("8_end")]
+transform = Transform3D(-6, 0, 0, 0, 1, 0, 0, 0, -6, 24, 0.01, 0)
+
+[node name="RoadN1" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, -6)
+
+[node name="RoadN2" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, -12)
+
+[node name="RoadNEnd" parent="Roads" instance=ExtResource("8_end")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, -18)
+
+[node name="RoadS1" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, 6)
+
+[node name="RoadS2" parent="Roads" instance=ExtResource("6_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, 12)
+
+[node name="RoadSEnd" parent="Roads" instance=ExtResource("8_end")]
+transform = Transform3D(0, 0, 6, 0, 1, 0, -6, 0, 0, 0, 0.01, 18)
+
+[node name="SidewalkNorth" type="StaticBody3D" parent="Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -4.3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roads/SidewalkNorth"]
+mesh = SubResource("BoxMesh_sidewalk_ew")
+surface_material_override/0 = SubResource("StandardMaterial3D_sidewalk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/SidewalkNorth"]
+shape = SubResource("BoxShape3D_sidewalk_ew")
+
+[node name="SidewalkSouth" type="StaticBody3D" parent="Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 4.3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roads/SidewalkSouth"]
+mesh = SubResource("BoxMesh_sidewalk_ew")
+surface_material_override/0 = SubResource("StandardMaterial3D_sidewalk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roads/SidewalkSouth"]
+shape = SubResource("BoxShape3D_sidewalk_ew")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="KuyasHouse" parent="Buildings" instance=ExtResource("10_house_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+
+[node name="NeighborTwoStory" parent="Buildings" instance=ExtResource("11_house_2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -10)
+
+[node name="SariSariStore" parent="Buildings" instance=ExtResource("12_sari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+
+[node name="Carinderia" parent="Buildings" instance=ExtResource("13_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -10)
+
+[node name="SouthResidence" parent="Buildings" instance=ExtResource("10_house_a")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 0, 11)
+
+[node name="CommunityPark" parent="." instance=ExtResource("14_park")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 12)
+
+[node name="StreetProps" type="Node3D" parent="."]
+
+[node name="LightNW" parent="StreetProps" instance=ExtResource("9_light")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -4.5, 0, -3.5)
+
+[node name="LightNE" parent="StreetProps" instance=ExtResource("9_light")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 4.5, 0, -3.5)
+
+[node name="LightSE" parent="StreetProps" instance=ExtResource("9_light")]
+transform = Transform3D(-6, 0, 0, 0, 6, 0, 0, 0, -6, 4.5, 0, 3.5)
+
+[node name="TreeNW" parent="StreetProps" instance=ExtResource("15_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -7.5)
+
+[node name="TreeNE" parent="StreetProps" instance=ExtResource("16_t2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -7.5)
+
+[node name="TreeSE" parent="StreetProps" instance=ExtResource("15_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8)
+
+[node name="ParkedTaxi" type="StaticBody3D" parent="StreetProps"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.5, 0.35, 2.5)
+
+[node name="Mesh" parent="StreetProps/ParkedTaxi" instance=ExtResource("17_taxi")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetProps/ParkedTaxi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_taxi")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn_KuyaHouse" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.15, -4.5)
+
+[node name="Spawn_SariSari" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.15, -4.5)
+
+[node name="Spawn_Carinderia" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.15, -4.5)
+
+[node name="PortalsAndInteractions" type="Node3D" parent="."]
+
+[node name="KuyasHouseDoor" type="Node3D" parent="PortalsAndInteractions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.8, -6.2)
+script = ExtResource("19_portal")
+door_label = "Kuya's House"
+action_verb = "Enter"
+target_scene_path = "res://scenes/interiors/test_house_interior.tscn"
+
+[node name="InteractableComponent" type="Area3D" parent="PortalsAndInteractions/KuyasHouseDoor"]
+script = ExtResource("20_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/KuyasHouseDoor/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="SariSariDoor" type="Node3D" parent="PortalsAndInteractions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.8, -6.2)
+script = ExtResource("19_portal")
+door_label = "Aling Nena's Sari-Sari"
+action_verb = "Enter"
+target_scene_path = "res://scenes/interiors/shops/sari_sari_interior.tscn"
+
+[node name="InteractableComponent" type="Area3D" parent="PortalsAndInteractions/SariSariDoor"]
+script = ExtResource("20_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/SariSariDoor/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="CarinderiaDoor" type="Node3D" parent="PortalsAndInteractions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.8, -6.2)
+script = ExtResource("19_portal")
+door_label = "Kuya Ben's Carinderia"
+action_verb = "Enter"
+target_scene_path = "res://scenes/interiors/restaurants/carinderia_interior.tscn"
+
+[node name="InteractableComponent" type="Area3D" parent="PortalsAndInteractions/CarinderiaDoor"]
+script = ExtResource("20_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/CarinderiaDoor/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="SariSariWindowCounter" type="Node3D" parent="PortalsAndInteractions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.8, -6.2)
+script = ExtResource("22_shop")
+shop_name = "Sari-Sari Window"
+action_verb = "Buy"
+catalog_path = "res://data/buildings/sari_sari_catalog.json"
+
+[node name="InteractableComponent" type="Area3D" parent="PortalsAndInteractions/SariSariWindowCounter"]
+script = ExtResource("20_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/SariSariWindowCounter/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="BarangayNoticeboard" type="StaticBody3D" parent="PortalsAndInteractions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 5.2)
+script = ExtResource("21_notice")
+board_title = "Barangay Maligaya Board"
+board_message = "Welcome to Barangay Maligaya! Visit Aling Nena's Sari-Sari Store or Kuya Ben's Carinderia across the street, or shoot hoops at the Community Park."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PortalsAndInteractions/BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_sign")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_sign")
+
+[node name="InteractableComponent" type="Area3D" parent="PortalsAndInteractions/BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("20_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortalsAndInteractions/BarangayNoticeboard/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="NPCLocations" type="Node3D" parent="."]
+
+[node name="Loc_HouseSouth" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 6.2)
+
+[node name="Loc_NeighborTwoStory" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.15, -5.0)
+
+[node name="Loc_KuyaHouseExt" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.15, -5.0)
+
+[node name="Loc_SariSariExt" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.15, -5.4)
+
+[node name="Loc_CarinderiaExt" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.15, -5.2)
+
+[node name="Loc_ParkBench" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.15, 16.5)
+
+[node name="Loc_BasketballCourt" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.15, 12.5)
+
+[node name="Loc_NorthSidewalk" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.15, -4.3)
+
+[node name="Loc_PlazaCorner" type="Marker3D" parent="NPCLocations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.15, 4.5)
+
+[node name="NPCPopulationManager" type="Node" parent="."]
+script = ExtResource("23_pop")
+locations_root_path = NodePath("../NPCLocations")
+player_path = NodePath("../Player")
+
+[node name="CommunityEventManager" type="Node" parent="."]
+script = ExtResource("24_evt")
+population_manager_path = NodePath("../NPCPopulationManager")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="GameHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]

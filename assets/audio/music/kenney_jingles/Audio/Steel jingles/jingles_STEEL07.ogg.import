@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://g6k60diuqexe"
+path="res://.godot/imported/jingles_STEEL07.ogg-1d31364eb3b271d03ad8cb5b0f7ec961.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/kenney_jingles/Audio/Steel jingles/jingles_STEEL07.ogg"
+dest_files=["res://.godot/imported/jingles_STEEL07.ogg-1d31364eb3b271d03ad8cb5b0f7ec961.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,50 @@
+{
+  "aling_nena": {
+    "greeting_stranger": "Magandang araw! Bago ka ba sa Barangay Maligaya? Silip ka sa sari-sari store ko anytime.",
+    "greeting_friend": "Uy, kumusta na! May bagong luto na pandesal sa tindahan, anak.",
+    "ask_work": "Maaga pa lang bukas na ang tindahan. Maraming bumibili ng kape at pandesal bago pumasok sa trabaho.",
+    "ask_news": "Tahimik at masaya ang barangay ngayon. Mamaya sa hapon magkikita-kita ulit sila sa park!",
+    "gift_thanks": "Ay, salamat naman dito! Napakabait mo talaga.",
+    "farewell": "Ingat ka lagi, anak!"
+  },
+  "kuya_ben": {
+    "greeting_stranger": "Kain na! Welcome sa Carinderia ko. Mainit-init pa ang sabaw.",
+    "greeting_friend": "Pare! Tamang-tama ang dating mo, bagong hango ang adobo!",
+    "ask_work": "Simula alas-sais naghahanda na ako ng lutong-bahay. Masarap magluto kapag gutom ang buong barangay.",
+    "ask_news": "Si Kuya Tomas laging nadaan dito pagkatapos ng delivery niya.",
+    "gift_thanks": "Salamat boss! Dagdag gana ito sa pagluluto.",
+    "farewell": "Balik ka kapag gutom ka na!"
+  },
+  "ate_maya": {
+    "greeting_stranger": "Hi there! Kumusta? Welcome to our little corner of the neighborhood.",
+    "greeting_friend": "Uy! Good to see you! Tara tambay sa park mamaya.",
+    "ask_work": "Busy sa errands at reports today, pero bawi na lang sa halo-halo mamayang hapon.",
+    "ask_news": "Every 5 PM nagba-basketball sina Miguel at Kuya Tomas sa court!",
+    "gift_thanks": "Aww, for me? Thank you so much!",
+    "farewell": "See you around, ingat!"
+  },
+  "kuya_tomas": {
+    "greeting_stranger": "Bossing! Magandang araw. Dami kong delivery ngayon sa kanto.",
+    "greeting_friend": "Tol! Laro tayo basketball mamayang alas-singko sa court!",
+    "ask_work": "Hatid-sundo ng supplies mula sari-sari hanggang carinderia. Exercise na rin!",
+    "ask_news": "Ang ganda ng panahon ngayon, sarap mag-shoot ng tres sa court.",
+    "gift_thanks": "Ayos! Salamat tol, solid ka!",
+    "farewell": "Sige boss, sibat na muna ako!"
+  },
+  "lolo_jose": {
+    "greeting_stranger": "Magandang araw, iho/iha. Napakasarap ng hangin dito sa park.",
+    "greeting_friend": "Halika, upo ka muna. Kuwentuhan tayo habang nagpapahinga.",
+    "ask_work": "Retirado na ako, kaya taga-bantay na lang ng katahimikan sa barangay.",
+    "ask_news": "Noong kabataan ko, wala pang concrete court dito. Nakakatuwa makita ang mga bata naglalaro.",
+    "gift_thanks": "Maraming salamat, pinasaya mo ang araw ko.",
+    "farewell": "Pagpalain ka, ingat sa paglalakad."
+  },
+  "miguel": {
+    "greeting_stranger": "Hey! Bagong lipat ka ba? Cool dito sa Barangay Maligaya.",
+    "greeting_friend": "Yo! Katatapos lang ng review ko, tara tambay!",
+    "ask_work": "College student—tambay sa park bench kapag nagbabasa ng notes, tapos basketball sa hapon.",
+    "ask_news": "Balita ko may bagong stock ng mango juice si Aling Nena!",
+    "gift_thanks": "Whoa, thanks! Sakto pang-merienda!",
+    "farewell": "Catch you later!"
+  }
+}

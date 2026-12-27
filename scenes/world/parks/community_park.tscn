@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/bench.glb" id="1_bench"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/CommonTree_1.gltf" id="2_t1"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/Bush_Common_Flowers.gltf" id="3_bf"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/light-curved.glb" id="4_light"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_court"]
+size = Vector3(11.0, 0.06, 9.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_court"]
+albedo_color = Color(0.36, 0.49, 0.56, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_pole"]
+size = Vector3(0.18, 3.2, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.75, 0.76, 0.78, 1)
+metallic = 0.4
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(1.6, 1.0, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.97, 0.96, 0.93, 1)
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pole"]
+size = Vector3(0.4, 3.2, 0.4)
+
+[node name="CommunityPark" type="Node3D"]
+
+[node name="BasketballCourt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_court")
+surface_material_override/0 = SubResource("StandardMaterial3D_court")
+
+[node name="HoopPost" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.2)
+
+[node name="PoleMesh" type="MeshInstance3D" parent="HoopPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("BoxMesh_pole")
+surface_material_override/0 = SubResource("StandardMaterial3D_metal")
+
+[node name="Backboard" type="MeshInstance3D" parent="HoopPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0.25)
+mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = SubResource("StandardMaterial3D_board")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HoopPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_pole")
+
+[node name="Bench1" parent="." instance=ExtResource("1_bench")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -4.5, 0, 5.2)
+
+[node name="Bench2" parent="." instance=ExtResource("1_bench")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 4.5, 0, 5.2)
+
+[node name="ParkTree1" parent="." instance=ExtResource("2_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -3.5)
+
+[node name="ParkTree2" parent="." instance=ExtResource("2_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -3.5)
+
+[node name="ParkBush1" parent="." instance=ExtResource("3_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 0, 4.8)
+
+[node name="ParkBush2" parent="." instance=ExtResource("3_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 4.8)
+
+[node name="ParkLight" parent="." instance=ExtResource("4_light")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -5.5, 0, 2.5)

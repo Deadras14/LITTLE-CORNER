@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dig8agqpkikqo"
+path="res://.godot/imported/Preview (Female).ogg-6949a391f75b76726b0667189f9254e7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/voice/kenney_voiceover/Preview (Female).ogg"
+dest_files=["res://.godot/imported/Preview (Female).ogg-6949a391f75b76726b0667189f9254e7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

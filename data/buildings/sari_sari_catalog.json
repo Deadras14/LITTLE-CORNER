@@ -1,0 +1,13 @@
+{
+  "shop_id": "aling_nena_sari_sari",
+  "shop_name": "Aling Nena's Sari-Sari Store",
+  "items": [
+    {"id": "pandesal_pack", "name": "Pandesal (4 pcs)", "description": "Warm morning Filipino bread rolls.", "price": 15, "category": "food", "stock": 20},
+    {"id": "bottled_water", "name": "Bottled Water", "description": "Refreshing purified drinking water.", "price": 20, "category": "drink", "stock": 25},
+    {"id": "pancit_canton", "name": "Pancit Canton Pack", "description": "Quick savory stir-fried noodles.", "price": 18, "category": "grocery", "stock": 15},
+    {"id": "sardines_can", "name": "Canned Sardines", "description": "Pantry staple in tomato sauce.", "price": 28, "category": "grocery", "stock": 15},
+    {"id": "coffee_3in1", "name": "3-in-1 Coffee Sachet", "description": "Sweet creamy instant coffee.", "price": 12, "category": "drink", "stock": 30},
+    {"id": "mango_juice", "name": "Mango Juice", "description": "Sweet Philippine mango drink.", "price": 25, "category": "drink", "stock": 18},
+    {"id": "bath_soap", "name": "Herbal Bath Soap", "description": "Everyday household hygiene bar.", "price": 35, "category": "household", "stock": 10}
+  ]
+}

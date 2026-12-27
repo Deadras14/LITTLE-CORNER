@@ -1,0 +1,102 @@
+{
+  "npcs": [
+    {
+      "id": "aling_nena",
+      "display_name": "Aling Nena",
+      "occupation": "Sari-Sari Store Owner",
+      "personality": "warm",
+      "home_location": "Loc_HouseSouth",
+      "work_location": "Loc_SariSariExt",
+      "appearance": {"body_type": "female", "hairstyle_id": "buns", "hair_color": "#241C18", "skin_tone_id": "light"},
+      "schedule": [
+        {"minute": 360, "activity": "idle", "location": "Loc_HouseSouth"},
+        {"minute": 390, "activity": "working", "location": "Loc_SariSariExt"},
+        {"minute": 720, "activity": "eating", "location": "Loc_CarinderiaExt"},
+        {"minute": 780, "activity": "working", "location": "Loc_SariSariExt"},
+        {"minute": 1080, "activity": "relaxing", "location": "Loc_ParkBench"},
+        {"minute": 1260, "activity": "sleeping", "location": "Loc_HouseSouth"}
+      ]
+    },
+    {
+      "id": "kuya_ben",
+      "display_name": "Kuya Ben",
+      "occupation": "Carinderia Owner & Cook",
+      "personality": "hardworking",
+      "home_location": "Loc_NeighborTwoStory",
+      "work_location": "Loc_CarinderiaExt",
+      "appearance": {"body_type": "male", "hairstyle_id": "buzzed", "hair_color": "#241C18", "skin_tone_id": "dark"},
+      "schedule": [
+        {"minute": 360, "activity": "working", "location": "Loc_CarinderiaExt"},
+        {"minute": 900, "activity": "relaxing", "location": "Loc_ParkBench"},
+        {"minute": 1020, "activity": "working", "location": "Loc_CarinderiaExt"},
+        {"minute": 1290, "activity": "sleeping", "location": "Loc_NeighborTwoStory"}
+      ]
+    },
+    {
+      "id": "ate_maya",
+      "display_name": "Ate Maya",
+      "occupation": "Office Worker & Neighbor",
+      "personality": "warm",
+      "home_location": "Loc_NeighborTwoStory",
+      "work_location": "Loc_PlazaCorner",
+      "appearance": {"body_type": "female", "hairstyle_id": "long", "hair_color": "#4A3222", "skin_tone_id": "light"},
+      "schedule": [
+        {"minute": 420, "activity": "walking", "location": "Loc_NorthSidewalk"},
+        {"minute": 510, "activity": "shopping", "location": "Loc_SariSariExt"},
+        {"minute": 600, "activity": "working", "location": "Loc_PlazaCorner"},
+        {"minute": 720, "activity": "eating", "location": "Loc_CarinderiaExt"},
+        {"minute": 1020, "activity": "relaxing", "location": "Loc_ParkBench"},
+        {"minute": 1230, "activity": "sleeping", "location": "Loc_NeighborTwoStory"}
+      ]
+    },
+    {
+      "id": "kuya_tomas",
+      "display_name": "Kuya Tomas",
+      "occupation": "Delivery Rider",
+      "personality": "energetic",
+      "home_location": "Loc_HouseSouth",
+      "work_location": "Loc_SariSariExt",
+      "appearance": {"body_type": "male", "hairstyle_id": "simple_parted", "hair_color": "#241C18", "skin_tone_id": "dark"},
+      "schedule": [
+        {"minute": 390, "activity": "relaxing", "location": "Loc_BasketballCourt"},
+        {"minute": 540, "activity": "working", "location": "Loc_SariSariExt"},
+        {"minute": 660, "activity": "working", "location": "Loc_CarinderiaExt"},
+        {"minute": 780, "activity": "eating", "location": "Loc_CarinderiaExt"},
+        {"minute": 1020, "activity": "relaxing", "location": "Loc_BasketballCourt"},
+        {"minute": 1260, "activity": "sleeping", "location": "Loc_HouseSouth"}
+      ]
+    },
+    {
+      "id": "lolo_jose",
+      "display_name": "Lolo Jose",
+      "occupation": "Retired Elder",
+      "personality": "chill",
+      "home_location": "Loc_KuyaHouseExt",
+      "work_location": "Loc_ParkBench",
+      "appearance": {"body_type": "male", "hairstyle_id": "beard", "hair_color": "#8C8C8C", "skin_tone_id": "light"},
+      "schedule": [
+        {"minute": 420, "activity": "walking", "location": "Loc_NorthSidewalk"},
+        {"minute": 540, "activity": "sitting", "location": "Loc_ParkBench"},
+        {"minute": 720, "activity": "eating", "location": "Loc_CarinderiaExt"},
+        {"minute": 840, "activity": "sitting", "location": "Loc_ParkBench"},
+        {"minute": 1170, "activity": "sleeping", "location": "Loc_KuyaHouseExt"}
+      ]
+    },
+    {
+      "id": "miguel",
+      "display_name": "Miguel",
+      "occupation": "College Student",
+      "personality": "energetic",
+      "home_location": "Loc_NeighborTwoStory",
+      "work_location": "Loc_BasketballCourt",
+      "appearance": {"body_type": "male", "hairstyle_id": "simple_parted", "hair_color": "#4A3222", "skin_tone_id": "light"},
+      "schedule": [
+        {"minute": 450, "activity": "shopping", "location": "Loc_SariSariExt"},
+        {"minute": 600, "activity": "sitting", "location": "Loc_ParkBench"},
+        {"minute": 750, "activity": "eating", "location": "Loc_CarinderiaExt"},
+        {"minute": 990, "activity": "relaxing", "location": "Loc_BasketballCourt"},
+        {"minute": 1230, "activity": "sleeping", "location": "Loc_NeighborTwoStory"}
+      ]
+    }
+  ]
+}

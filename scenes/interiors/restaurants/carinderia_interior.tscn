@@ -1,0 +1,184 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_world_controller.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc_base.tscn" id="5_npc"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/table.glb" id="6_table"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/chair.glb" id="7_chair"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/kitchenBar.glb" id="8_bar"]
+[ext_resource type="PackedScene" path="res://assets/furniture/kenney_furniture/Models/GLTF format/kitchenFridge.glb" id="9_fridge"]
+[ext_resource type="PackedScene" path="res://assets/food/kenney_food/Models/GLB format/bowl-soup.glb" id="10_soup"]
+[ext_resource type="Script" path="res://scripts/interactions/door_portal.gd" id="11_portal"]
+[ext_resource type="Script" path="res://scripts/interactions/interactable_component.gd" id="12_comp"]
+[ext_resource type="Script" path="res://scripts/buildings/shop_counter_interactable.gd" id="13_shop"]
+
+[sub_resource type="Environment" id="Environment_car"]
+background_mode = 1
+background_color = Color(0.18, 0.15, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.92, 0.80, 1)
+ambient_light_energy = 0.72
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(12, 0.5, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(12, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.80, 0.72, 0.60, 1)
+roughness = 0.78
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(12, 3.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(12, 3.5, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.95, 0.93, 0.86, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(0.4, 3.5, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+size = Vector3(0.4, 3.5, 10)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_int"]
+radius = 1.8
+
+[node name="CarinderiaInterior" type="Node3D"]
+script = ExtResource("1_world")
+default_spawn_position = Vector3(0, 0, 2.5)
+is_interior = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_car")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/WallNorth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallNorth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/WallSouth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallSouth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/WallWest"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallWest"]
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/WallEast"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallEast"]
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="DiningAndKitchen" type="Node3D" parent="."]
+
+[node name="ServingCounter" parent="DiningAndKitchen" instance=ExtResource("8_bar")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, -2.0)
+
+[node name="KitchenFridge" parent="DiningAndKitchen" instance=ExtResource("9_fridge")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -4.4, 0, -3.8)
+
+[node name="SoupBowl" parent="DiningAndKitchen" instance=ExtResource("10_soup")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 1.0, -2.0)
+
+[node name="Table1" parent="DiningAndKitchen" instance=ExtResource("6_table")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -3.0, 0, 1.2)
+
+[node name="Chair1" parent="DiningAndKitchen" instance=ExtResource("7_chair")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -3.0, 0, 2.2)
+
+[node name="Table2" parent="DiningAndKitchen" instance=ExtResource("6_table")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 3.0, 0, 1.2)
+
+[node name="Chair2" parent="DiningAndKitchen" instance=ExtResource("7_chair")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 3.0, 0, 2.2)
+
+[node name="KuyaBen" parent="." instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.2)
+npc_name = "Kuya Ben"
+npc_role = "Cook"
+greeting_text = "Kain na! Freshly cooked Adobo and Sinigang at the counter!"
+behavior_mode = 1
+body_type = "male"
+hairstyle_id = "buzzed"
+skin_tone_id = "dark"
+
+[node name="OrderCounter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.1)
+script = ExtResource("13_shop")
+shop_name = "Kuya Ben's Carinderia"
+action_verb = "Order"
+catalog_path = "res://data/buildings/carinderia_menu.json"
+
+[node name="InteractableComponent" type="Area3D" parent="OrderCounter"]
+script = ExtResource("12_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OrderCounter/InteractableComponent"]
+shape = SubResource("SphereShape3D_int")
+
+[node name="ExitDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 4.0)
+script = ExtResource("11_portal")
+door_label = "Street"
+action_verb = "Exit to"
+target_scene_path = "res://scenes/world/neighborhood/barangay_maligaya.tscn"
+spawn_tag = "Spawn_Carinderia"
+
+[node name="InteractableComponent" type="Area3D" parent="ExitDoor"]
+script = ExtResource("12_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor/InteractableComponent"]
+shape = SubResource("SphereShape3D_int")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="GameHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

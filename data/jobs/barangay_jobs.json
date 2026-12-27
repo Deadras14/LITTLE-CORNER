@@ -1,0 +1,99 @@
+{
+  "jobs": [
+    {
+      "id": "sari_sari_assistant",
+      "title": "Sari-Sari Store Assistant",
+      "employer": "Aling Nena",
+      "description": "Assist customers at the sari-sari counter, pack orders, and process cash.",
+      "location_name": "Loc_SariSariExt",
+      "start_minute": 480,
+      "end_minute": 1020,
+      "base_salary": 180,
+      "min_shifts_required": 0,
+      "tasks": [
+        {"label": "Pack 4x Pandesal for Ate Maya", "type": "counter"},
+        {"label": "Hand Bottled Water to Kuya Tomas", "type": "counter"},
+        {"label": "Restock 3-in-1 Coffee Sachets", "type": "counter"}
+      ]
+    },
+    {
+      "id": "carinderia_server",
+      "title": "Carinderia Server",
+      "employer": "Kuya Ben",
+      "description": "Collect freshly cooked dishes from the counter and serve neighborhood diners.",
+      "location_name": "Loc_CarinderiaExt",
+      "start_minute": 540,
+      "end_minute": 1140,
+      "base_salary": 210,
+      "min_shifts_required": 0,
+      "tasks": [
+        {"label": "Serve Chicken Adobo to Table 1", "type": "counter"},
+        {"label": "Serve Pork Sinigang to Table 2", "type": "counter"},
+        {"label": "Deliver Special Halo-Halo", "type": "counter"}
+      ]
+    },
+    {
+      "id": "delivery_worker",
+      "title": "Barangay Delivery Rider",
+      "employer": "Kuya Tomas",
+      "description": "Pick up neighborhood parcels and deliver them to designated spots.",
+      "location_name": "Loc_PlazaCorner",
+      "start_minute": 480,
+      "end_minute": 1080,
+      "base_salary": 240,
+      "min_shifts_required": 0,
+      "tasks": [
+        {"label": "Deliver parcel to Kuya's House", "type": "deliver", "target_location": "Loc_KuyaHouseExt"},
+        {"label": "Deliver supplies to Community Park", "type": "deliver", "target_location": "Loc_ParkBench"}
+      ]
+    },
+    {
+      "id": "carinderia_kitchen",
+      "title": "Kitchen Assistant",
+      "employer": "Kuya Ben",
+      "description": "Prep ingredients and assist with morning carinderia cooking.",
+      "location_name": "Loc_CarinderiaExt",
+      "start_minute": 360,
+      "end_minute": 900,
+      "base_salary": 200,
+      "min_shifts_required": 0,
+      "tasks": [
+        {"label": "Wash & slice vegetables", "type": "counter"},
+        {"label": "Portion steamed rice bowls", "type": "counter"},
+        {"label": "Clean prep station", "type": "counter"}
+      ]
+    },
+    {
+      "id": "grocery_cashier",
+      "title": "Mini-Mart Cashier",
+      "employer": "Aling Nena",
+      "description": "Scan neighborhood groceries and handle checkout payments.",
+      "location_name": "Loc_SariSariExt",
+      "start_minute": 540,
+      "end_minute": 1080,
+      "base_salary": 195,
+      "min_shifts_required": 1,
+      "tasks": [
+        {"label": "Ring up morning grocery basket", "type": "counter"},
+        {"label": "Count register change", "type": "counter"},
+        {"label": "Bag pantry items", "type": "counter"}
+      ]
+    },
+    {
+      "id": "office_assistant",
+      "title": "Barangay Office Assistant",
+      "employer": "Ate Maya",
+      "description": "Organize community records and assist residents at the Barangay hall.",
+      "location_name": "Loc_PlazaCorner",
+      "start_minute": 540,
+      "end_minute": 1020,
+      "base_salary": 260,
+      "min_shifts_required": 3,
+      "tasks": [
+        {"label": "Sort barangay permit forms", "type": "counter"},
+        {"label": "Update community noticeboard", "type": "counter"},
+        {"label": "Log daily attendance sheet", "type": "counter"}
+      ]
+    }
+  ]
+}

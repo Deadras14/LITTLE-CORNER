@@ -1,0 +1,242 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_world_controller.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/road-straight.glb" id="5_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/road-crossroad.glb" id="6_cross"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/Models/GLB format/light-curved.glb" id="7_light"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/building-type-a.glb" id="8_ha"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/building-type-b.glb" id="9_hb"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/building-type-c.glb" id="10_hc"]
+[ext_resource type="PackedScene" path="res://assets/buildings/kenney_suburban/Models/GLB format/building-type-d.glb" id="11_hd"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/CommonTree_1.gltf" id="12_t1"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/CommonTree_2.gltf" id="13_t2"]
+[ext_resource type="PackedScene" path="res://assets/vegetation/stylized_nature/glTF/Bush_Common_Flowers.gltf" id="14_bf"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/kenney_cars/Models/GLB format/taxi.glb" id="15_taxi"]
+[ext_resource type="Script" path="res://scripts/interactions/door_portal.gd" id="16_portal"]
+[ext_resource type="Script" path="res://scripts/interactions/interactable_component.gd" id="17_comp"]
+[ext_resource type="Script" path="res://scripts/interactions/bench_interactable.gd" id="18_notice"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.42, 0.72, 0.96, 1)
+sky_horizon_color = Color(0.90, 0.92, 0.85, 1)
+ground_bottom_color = Color(0.32, 0.28, 0.22, 1)
+ground_horizon_color = Color(0.76, 0.73, 0.65, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.44, 0.59, 0.34, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_sidewalk"]
+size = Vector3(28, 0.14, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
+albedo_color = Color(0.78, 0.75, 0.69, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_house"]
+size = Vector3(7.6, 5.2, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_taxi"]
+size = Vector3(2.0, 1.8, 3.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+size = Vector3(1.4, 1.5, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.54, 0.36, 0.22, 1)
+roughness = 0.78
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sign"]
+size = Vector3(1.4, 1.5, 0.3)
+
+[node name="NeighborhoodCorner" type="Node3D"]
+script = ExtResource("1_world")
+default_spawn_position = Vector3(0, 0, 5.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_color = Color(1, 0.956863, 0.839216, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_grass")
+
+[node name="Roads" type="Node3D" parent="."]
+
+[node name="RoadCross" parent="Roads" instance=ExtResource("6_cross")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.01, 0)
+
+[node name="RoadWest1" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -6, 0.01, 0)
+
+[node name="RoadWest2" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, -12, 0.01, 0)
+
+[node name="RoadEast1" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 6, 0.01, 0)
+
+[node name="RoadEast2" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 12, 0.01, 0)
+
+[node name="RoadNorth1" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, -6)
+
+[node name="RoadSouth1" parent="Roads" instance=ExtResource("5_road")]
+transform = Transform3D(0, 0, -6, 0, 1, 0, 6, 0, 0, 0, 0.01, 6)
+
+[node name="SidewalkNorth" type="MeshInstance3D" parent="Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -4.2)
+mesh = SubResource("BoxMesh_sidewalk")
+surface_material_override/0 = SubResource("StandardMaterial3D_sidewalk")
+
+[node name="SidewalkSouth" type="MeshInstance3D" parent="Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 4.2)
+mesh = SubResource("BoxMesh_sidewalk")
+surface_material_override/0 = SubResource("StandardMaterial3D_sidewalk")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="KuyasHouse" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -9.5)
+
+[node name="Mesh" parent="Buildings/KuyasHouse" instance=ExtResource("9_hb")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/KuyasHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="HouseEast" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -9.5)
+
+[node name="Mesh" parent="Buildings/HouseEast" instance=ExtResource("8_ha")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/HouseEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="HouseSouthWest" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0, 9.5)
+
+[node name="Mesh" parent="Buildings/HouseSouthWest" instance=ExtResource("10_hc")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/HouseSouthWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="HouseSouthEast" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, 9.5)
+
+[node name="Mesh" parent="Buildings/HouseSouthEast" instance=ExtResource("11_hd")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/HouseSouthEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="StreetProps" type="Node3D" parent="."]
+
+[node name="Light1" parent="StreetProps" instance=ExtResource("7_light")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -4.5, 0, -3.5)
+
+[node name="Light2" parent="StreetProps" instance=ExtResource("7_light")]
+transform = Transform3D(-6, 0, 0, 0, 6, 0, 0, 0, -6, 4.5, 0, 3.5)
+
+[node name="Tree1" parent="StreetProps" instance=ExtResource("12_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -7)
+
+[node name="Tree2" parent="StreetProps" instance=ExtResource("13_t2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -7)
+
+[node name="Tree3" parent="StreetProps" instance=ExtResource("12_t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 7)
+
+[node name="Bush1" parent="StreetProps" instance=ExtResource("14_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -5.8)
+
+[node name="Bush2" parent="StreetProps" instance=ExtResource("14_bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -5.8)
+
+[node name="ParkedTaxi" type="StaticBody3D" parent="StreetProps"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.5, 0.35, 1.5)
+
+[node name="Mesh" parent="StreetProps/ParkedTaxi" instance=ExtResource("15_taxi")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetProps/ParkedTaxi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_taxi")
+
+[node name="KuyasHouseDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.8, -5.8)
+script = ExtResource("16_portal")
+door_label = "Kuya's House"
+action_verb = "Enter"
+target_scene_path = "res://scenes/interiors/test_house_interior.tscn"
+
+[node name="InteractableComponent" type="Area3D" parent="KuyasHouseDoor"]
+script = ExtResource("17_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KuyasHouseDoor/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="BarangayNoticeboard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 4.8)
+script = ExtResource("18_notice")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_sign")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_sign")
+
+[node name="InteractableComponent" type="Area3D" parent="BarangayNoticeboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("17_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BarangayNoticeboard/InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+
+[node name="GameHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

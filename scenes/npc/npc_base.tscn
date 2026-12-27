@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_controller.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="2_vis"]
+[ext_resource type="Script" path="res://scripts/interactions/interactable_component.gd" id="3_comp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.32
+height = 1.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_talk"]
+radius = 1.8
+
+[node name="NPCBase" type="CharacterBody3D"]
+collision_layer = 4
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="CharacterVisual" type="Node3D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.6
+path_max_distance = 3.0
+
+[node name="InteractableComponent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("3_comp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableComponent"]
+shape = SubResource("SphereShape3D_talk")

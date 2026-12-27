@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# OS metadata
+.DS_Store
+**/.DS_Store
+
+# Preserved original asset archives (excluded from git)
+assets/_archives/

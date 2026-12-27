@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="2_vis"]
+[ext_resource type="Script" path="res://scripts/camera/third_person_camera.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/interactions/interaction_detector.gd" id="4_det"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.32
+height = 1.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.2
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_ctrl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="CharacterVisual" type="Node3D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="ThirdPersonCamera" type="Node3D" parent="."]
+script = ExtResource("3_cam")
+target_path = NodePath("..")
+
+[node name="InteractionDetector" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("4_det")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionDetector"]
+shape = SubResource("SphereShape3D_interact")

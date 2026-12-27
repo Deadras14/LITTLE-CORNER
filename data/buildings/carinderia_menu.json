@@ -1,0 +1,11 @@
+{
+  "shop_id": "kuya_ben_carinderia",
+  "shop_name": "Kuya Ben's Carinderia",
+  "items": [
+    {"id": "adobo_meal", "name": "Chicken Adobo w/ Rice", "description": "Classic soy-vinegar braised chicken.", "price": 75, "category": "food", "stock": 12},
+    {"id": "sinigang_bowl", "name": "Pork Sinigang Bowl", "description": "Tangy tamarind soup with veggies.", "price": 85, "category": "food", "stock": 10},
+    {"id": "lumpia_plate", "name": "Lumpiang Shanghai (5 pcs)", "description": "Crispy golden pork spring rolls.", "price": 50, "category": "food", "stock": 15},
+    {"id": "halo_halo", "name": "Special Halo-Halo", "description": "Shaved ice dessert with leche flan.", "price": 55, "category": "drink", "stock": 12},
+    {"id": "banana_cue", "name": "Banana Cue Stick", "description": "Caramelized saba banana snack.", "price": 20, "category": "food", "stock": 20}
+  ]
+}

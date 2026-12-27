@@ -1,0 +1,234 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" path="res://scripts/ui/customization_panel.gd" id="2_cust"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 2
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.09, 0.07, 0.48)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/MainPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Little Corner"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Resume"
+
+[node name="CustomizeButton" type="Button" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Customize Character"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Settings"
+
+[node name="SaveButton" type="Button" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Save Game"
+
+[node name="LoadButton" type="Button" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Load Last Save"
+
+[node name="SettingsPanel" type="PanelContainer" parent="CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/SettingsPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="QualityRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsPanel/VBox/QualityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics Quality"
+
+[node name="QualityButton" type="Button" parent="CenterContainer/SettingsPanel/VBox/QualityRow"]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+text = "Medium"
+
+[node name="SensRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsPanel/VBox/SensRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camera Sensitivity"
+
+[node name="SensSlider" type="HSlider" parent="CenterContainer/SettingsPanel/VBox/SensRow"]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+min_value = 0.08
+max_value = 0.8
+step = 0.02
+value = 0.28
+
+[node name="DistRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsPanel/VBox/DistRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camera Distance"
+
+[node name="DistSlider" type="HSlider" parent="CenterContainer/SettingsPanel/VBox/DistRow"]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+min_value = 2.5
+max_value = 7.5
+step = 0.25
+value = 4.5
+
+[node name="VolRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsPanel/VBox/VolRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+
+[node name="VolSlider" type="HSlider" parent="CenterContainer/SettingsPanel/VBox/VolRow"]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="BackButton" type="Button" parent="CenterContainer/SettingsPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Back"
+
+[node name="CustomizationPanel" type="PanelContainer" parent="CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+script = ExtResource("2_cust")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/CustomizationPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Customize Character"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/CustomizationPanel/VBox/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name"
+
+[node name="NameEdit" type="LineEdit" parent="CenterContainer/CustomizationPanel/VBox/NameRow"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "Juan"
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/CustomizationPanel/VBox/BodyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Body"
+
+[node name="BodyButton" type="Button" parent="CenterContainer/CustomizationPanel/VBox/BodyRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Male"
+
+[node name="SkinRow" type="HBoxContainer" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/CustomizationPanel/VBox/SkinRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skin Tone"
+
+[node name="SkinButton" type="Button" parent="CenterContainer/CustomizationPanel/VBox/SkinRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Light"
+
+[node name="HairRow" type="HBoxContainer" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/CustomizationPanel/VBox/HairRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hairstyle"
+
+[node name="HairButton" type="Button" parent="CenterContainer/CustomizationPanel/VBox/HairRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Simple Parted"
+
+[node name="HairColorRow" type="HBoxContainer" parent="CenterContainer/CustomizationPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/CustomizationPanel/VBox/HairColorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hair Color"
+
+[node name="HairColorButton" type="Button" parent="CenterContainer/CustomizationPanel/VBox/HairColorRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Color #1"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/CustomizationPanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Done"
